@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task AI — AI built for one thing. Your thing.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --border-color: #333333;
+            --card-bg: #111111;
+            --card-hover: #1a1a1a;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .text-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #888888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-padding { padding: 120px 0; }
+        .badge {
+            display: inline-block; padding: 4px 12px; font-size: 0.8rem;
+            font-weight: 500; border-radius: 100px;
+            border: 1px solid var(--border-color); color: var(--text-muted);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition-smooth);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+        .logo-text { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: var(--transition-smooth); }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* Hero */
+        .hero { padding: 200px 0 160px; position: relative; text-align: center; }
+        .hero-bg {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100vw; height: 100vh; z-index: -1;
+            background: radial-gradient(circle at 50% 0%, rgba(30, 30, 30, 0.5) 0%, rgba(10, 10, 10, 0) 70%);
+        }
+        .mesh-grid {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.04em; }
+        .hero p { color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto 48px; }
+        .btn {
+            display: inline-flex; padding: 12px 24px; border-radius: 8px; font-weight: 500; 
+            text-decoration: none; transition: var(--transition-smooth); cursor: pointer; border: 1px solid var(--border-color);
+        }
+        .btn-primary { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15); }
+        .btn-secondary { color: var(--text-main); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
+        .cta-group { display: flex; gap: 16px; justify-content: center; }
+
+        .mockup-card {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 24px; max-width: 600px; margin: 80px auto 0;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5); transform: rotateX(10deg); transition: transform 0.5s;
+        }
+        .mockup-card:hover { transform: rotateX(0deg); }
+        .mockup-header { display: flex; gap: 8px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+        .mockup-dot { width: 12px; height: 12px; border-radius: 50%; background: #333; }
+        .mockup-line { height: 8px; background: #222; border-radius: 4px; margin-bottom: 12px; }
+
+        /* General Section */
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.03em; }
+        .section-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto; }
+        
+        /* How It Works */
+        .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .step-card {
+            padding: 32px; background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; transition: var(--transition-smooth);
+        }
+        .step-card:hover { transform: translateY(-4px); border-color: #555; background: var(--card-hover); }
+        .step-icon {
+            width: 48px; height: 48px; border-radius: 10px; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center;
+            margin-bottom: 24px; font-size: 1.25rem;
+        }
+
+        /* Use Cases */
+        .use-cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+        .use-case-card {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 28px; transition: var(--transition-smooth); position: relative; overflow: hidden;
+        }
+        .use-case-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+        .uc-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .uc-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .uc-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+        .uc-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: auto; font-size: 0.85rem; }
+        .uc-action { opacity: 0; transform: translateX(-10px); transition: var(--transition-smooth); font-weight: 500; }
+        .use-case-card:hover .uc-action { opacity: 1; transform: translateX(0); }
+        
+        /* Contributions Scroll */
+        .contributions-scroll {
+            display: flex; gap: 20px; overflow-x: auto; padding-bottom: 40px; scrollbar-width: none;
+            margin: 0 calc(50% - 50vw); padding-left: calc(50vw - 600px + 24px); padding-right: 24px;
+        }
+        .contributions-scroll::-webkit-scrollbar { display: none; }
+        .contribution-card { flex: 0 0 320px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; transition: var(--transition-smooth); }
+        .contribution-card:hover { background: var(--card-hover); border-color: #555; }
+        .contrib-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600; font-size: 1.05rem; }
+        .contrib-user { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
+        .user-avatar { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #444, #222); }
+        .contrib-desc { font-size: 0.9rem; color: #777; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .contrib-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border-color); padding: 80px 0 40px; }
+        .footer-content { display: flex; justify-content: space-between; margin-bottom: 60px; }
+        .footer-tagline { color: var(--text-muted); max-width: 250px; font-size: 0.9rem; margin-top: 16px; }
+        .footer-links { display: flex; gap: 64px; }
+        .link-column { display: flex; flex-direction: column; gap: 16px; }
+        .link-title { font-weight: 600; font-size: 0.9rem; }
+        .link-column a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+        .link-column a:hover { color: var(--text-main); }
+        .footer-bottom { display: flex; justify-content: space-between; padding-top: 32px; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: #555; }
+
+        .reveal-up { opacity: 0; transform: translateY(30px); }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 4rem; }
+            .steps-container { grid-template-columns: 1fr; }
+            .use-cases-grid { grid-template-columns: repeat(2, 1fr); }
+            .contributions-scroll { padding-left: 24px; margin: 0; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding: 160px 0 100px; }
+            .hero h1 { font-size: 3rem; }
+            .cta-group { flex-direction: column; } .btn { width: 100%; }
+            .use-cases-grid { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; gap: 48px; }
+            .footer-links { flex-wrap: wrap; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <div class="logo-text">
+                <span class="logo-anim-t" style="display:inline-block; opacity:0; transform: translateX(10px); color: var(--text-main);">T</span>
+                <span class="logo-anim-ask">Ask</span>
+                <span>&nbsp;AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#explore">Explore Tools</a>
+                <a href="#contribute">Contribute</a>
+                <a href="#" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="mesh-grid"></div>
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="badge reveal-up" style="margin-bottom: 24px;">Marketplace for AI Tools</div>
+            <h1 class="text-gradient reveal-up">Every task has a tool.<br>Every tool is built for it.</h1>
+            <p class="reveal-up">Select community-built AI workflows for your specific tasks. We handle the execution, safety, and compute. No setup required.</p>
+            <div class="cta-group reveal-up">
+                <a href="#explore" class="btn btn-primary">Explore Workflows</a>
+                <a href="#contribute" class="btn btn-secondary">Become a Contributor</a>
+            </div>
+
+            <div class="hero-visual reveal-up" style="perspective: 1000px;">
+                <div class="mockup-card">
+                    <div class="mockup-header">
+                        <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+                    </div>
+                    <div style="text-align: left;">
+                        <div class="mockup-line" style="width: 100%;"></div>
+                        <div class="mockup-line" style="width: 70%;"></div>
+                        <div class="mockup-line" style="width: 40%;"></div>
+                        <div style="margin-top: 16px; font-family: monospace; font-size: 14px; color: #888;">> Running task: Extract Invoice Details...</div>
+                        <div style="font-family: monospace; font-size: 14px; color: #4ade80;">> Execution successful. Results ready.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <h2 class="section-title">How Task AI works</h2>
+                <p class="section-desc">A seamless experience from finding the right tool to getting your results instantly.</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-card reveal-up">
+                    <div class="step-icon">🔍</div>
+                    <h3 style="margin-bottom: 12px; font-weight: 600;">1. Describe your task</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Search for the exact operation you need—whether it's parsing a PDF, generating a report, or analyzing a spreadsheet.</p>
+                </div>
+                <div class="step-card reveal-up">
+                    <div class="step-icon">⚙️</div>
+                    <h3 style="margin-bottom: 12px; font-weight: 600;">2. Select a workflow</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Choose from thousands of community-built AI logic nodes designed specifically for your exact use case.</p>
+                </div>
+                <div class="step-card reveal-up">
+                    <div class="step-icon">🚀</div>
+                    <h3 style="margin-bottom: 12px; font-weight: 600;">3. Platform executes</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Our highly-optimized engine runs the workflow securely on our servers. You get the results instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="explore" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <h2 class="section-title">Endless capabilities</h2>
+                <p class="section-desc">Discover purpose-built workflows for every domain, created by top developers globally.</p>
+            </div>
+            
+            <div class="use-cases-grid">
+                <!-- UC Headers handled below with concise HTML -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contribute" class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="container" style="overflow-x: hidden;">
+            <div class="section-header reveal-up" style="text-align: left; margin-bottom: 60px;">
+                <h2 class="section-title" style="margin-bottom: 8px;">Fresh from the Community</h2>
+                <p class="section-desc" style="margin: 0;">The latest AI logic blocks submitted by global developers.</p>
+            </div>
+            
+            <div class="contributions-scroll reveal-up" id="contributions">
+                <!-- Contributions handled via JS to reduce HTML bloat -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <span class="logo-text text-gradient">Task AI</span>
+                    <p class="footer-tagline">The global marketplace for AI task workflows. No setup, instant execution.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-column">
+                        <span class="link-title">Platform</span>
+                        <a href="#">Explore Tools</a><a href="#">How it Works</a><a href="#">Pricing</a>
+                    </div>
+                    <div class="link-column">
+                        <span class="link-title">Developers</span>
+                        <a href="#">Contribute</a><a href="#">API Reference</a><a href="#">GitHub</a>
+                    </div>
+                    <div class="link-column">
+                        <span class="link-title">Company</span>
+                        <a href="#">About Us</a><a href="#">Blog</a><a href="#">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Task AI Inc. All rights reserved.</span>
+                <div style="display: flex; gap: 16px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Populate Use Cases
+        const useCases = [
+            {icon: '🏥', tag: 'Healthcare', title: 'Generate Medical Report', desc: 'Converts rough clinical notes into formatted, professional patient summary reports.', footerTag: 'Text Processing'},
+            {icon: '🎵', tag: 'Lifestyle', title: 'Organize Spotify Playlist', desc: 'Analyzes track metrics to arrange your playlist for the perfect energy curve.', footerTag: 'Data API'},
+            {icon: '📊', tag: 'Data', title: 'Analyze CSV Data', desc: 'Upload a raw CSV file and receive an instantly generated statistical breakdown and trends.', footerTag: 'Analytics'},
+            {icon: '⚖️', tag: 'Legal', title: 'Summarize Legal Document', desc: 'Extracts the core clauses, liabilities, and dates from extensive contracts.', footerTag: 'NLP'},
+            {icon: '✉️', tag: 'Productivity', title: 'Auto-Reply Email Drafts', desc: 'Reads incoming complex emails and drafts three distinct replies based on preferred tone.', footerTag: 'Generation'},
+            {icon: '🧾', tag: 'Finance', title: 'Extract Invoice Details', desc: 'Pulls merchant info, line items, and taxes from PDF or image invoices to JSON format.', footerTag: 'Vision OCR'}
+        ];
+
+        const ucGrid = document.querySelector('.use-cases-grid');
+        useCases.forEach(uc => {
+            ucGrid.innerHTML += `
+                <div class="use-case-card reveal-up">
+                    <div class="uc-header">
+                        <div style="font-size: 1.5rem;">${uc.icon}</div>
+                        <span class="badge" style="border:none; padding:2px 8px; font-size: 0.75rem;">${uc.tag}</span>
+                    </div>
+                    <h4 class="uc-title">${uc.title}</h4>
+                    <p class="uc-desc">${uc.desc}</p>
+                    <div class="uc-footer">
+                        <span style="color: #666; font-weight: 500;">${uc.footerTag}</span>
+                        <span class="uc-action" style="color: var(--text-main);">Use Tool →</span>
+                    </div>
+                </div>`;
+        });
+
+        // Populate Contributions
+        const contributions = [
+            {title: 'Meeting Action Items Parser', user: '@dev_sarah42', desc: 'Parses rough Zoom transcripts to extract clear action items, assignees, and deadlines into a structured array.', rating: '4.9 · 8.2k uses', time: '2h ago'},
+            {title: 'Git Commit Explainer', user: '@alex_codes', desc: 'Takes a raw git diff and generates a human-readable summary of the changes made, perfect for PR descriptions.', rating: '4.7 · 2.1k uses', time: '5h ago'},
+            {title: 'Nutrition Label OCR', user: '@health_hacker', desc: 'Upload a photo of any food package nutrition label and get a standardized JSON object with all macro and micro nutrients.', rating: '5.0 · 540 uses', time: '1d ago'},
+            {title: 'Tone Analyzer & Polisher', user: '@copy_master', desc: 'Analyzes the tone of marketing copy and adjusts it to be more persuasive, professional, or casual based on input parameters.', rating: '4.8 · 1.2k uses', time: '2d ago'}
+        ];
+
+        const contribScroll = document.getElementById('contributions');
+        contributions.forEach(c => {
+            contribScroll.innerHTML += `
+                <div class="contribution-card">
+                    <div class="contrib-header">
+                        <span>${c.title}</span>
+                    </div>
+                    <div class="contrib-user">
+                        <div class="user-avatar"></div><span>${c.user}</span>
+                    </div>
+                    <p class="contrib-desc">${c.desc}</p>
+                    <div class="contrib-meta">
+                        <div style="display:flex; align-items:center; gap:4px;">
+                            ⭐ <span>${c.rating}</span>
+                        </div>
+                        <span>${c.time}</span>
+                    </div>
+                </div>`;
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Ask AI -> ask -> Task AI Animation
+            const tlLogo = gsap.timeline({delay: 0.5});
+            const askSpan = document.querySelector('.logo-anim-ask');
+            
+            setTimeout(() => {
+                gsap.to(askSpan, {
+                    duration: 0.3, opacity: 0,
+                    onComplete: () => {
+                        askSpan.textContent = "ask";
+                        gsap.to(askSpan, {duration: 0.3, opacity: 1});
+                    }
+                });
+                
+                gsap.to('.logo-anim-t', {
+                    duration: 0.6, opacity: 1, x: 0,
+                    ease: "back.out(1.7)", delay: 0.3
+                });
+            }, 1000);
+
+            // Navbar Glass Scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.style.background = 'rgba(10, 10, 10, 0.85)';
+                    nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.5)';
+                } else {
+                    nav.style.background = 'rgba(10, 10, 10, 0.7)';
+                    nav.style.boxShadow = 'none';
+                }
+            });
+
+            // Reveals
+            const elements = gsap.utils.toArray('.reveal-up');
+            elements.forEach((el) => {
+                gsap.to(el, {
+                    scrollTrigger: {
+                        trigger: el, start: "top 85%", toggleActions: "play none none reverse"
+                    },
+                    y: 0, opacity: 1, duration: 0.8, ease: "power3.out"
+                });
+            });
+
+            gsap.to('.mockup-card', {
+                y: "-15px", duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut"
+            });
+        });
+    </script>
+</body>
+</html>
